@@ -232,6 +232,16 @@ html.is-booting body{ overflow:hidden; }
 }
 @keyframes bootBar{ from{ width:0 } to{ width:100% } }
 
+/* Desktop chạy nhanh hơn điện thoại nên kéo dài hiệu ứng ~25% cho cảm giác giống mobile */
+@media (min-width:901px){
+  .boot-aura{ animation-duration:4.4s; }
+  .boot-letter{ animation-duration:2.1s; animation-delay:calc(.2s + var(--i) * .11s); }
+  .boot-sweep{ animation-duration:1.6s; animation-delay:2.2s; }
+  .boot-sub{ animation-duration:1.4s; animation-delay:2s; }
+  .boot-bar{ animation-duration:.9s; animation-delay:2.25s; }
+  .boot-bar i{ animation-duration:1.5s; animation-delay:2.4s; }
+}
+
 @media (prefers-reduced-motion:reduce){
   .boot-aura, .boot-sweep{ display:none; }
   .boot-letter{ opacity:1; filter:none; transform:none; animation:none; text-shadow:0 0 24px rgba(34,211,238,.5); }

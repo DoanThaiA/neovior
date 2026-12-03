@@ -32,7 +32,9 @@
 
     html.classList.add('is-booting');
 
-    var HOLD = reduceMotion ? 300 : 3150;   // tính từ lúc chữ bắt đầu chạy
+    // tính từ lúc chữ bắt đầu chạy; desktop kéo dài tương ứng với CSS
+    var isDesktop = window.matchMedia('(min-width: 901px)').matches;
+    var HOLD = reduceMotion ? 300 : (isDesktop ? 3950 : 3150);
     var ended = false;
 
     function end() {
