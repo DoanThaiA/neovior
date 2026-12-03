@@ -8,27 +8,61 @@
 
   /* -------------------------------------------------------
      0. BOOT SPLASH — chữ NEOVIOR mờ → sáng dần → toả sáng
+     Hiệu ứng hiện nội dung (reveal) chỉ bắt đầu khi màn này
+     mờ đi, để người xem thấy được chữ hero bay lên.
      ------------------------------------------------------- */
+  var html = document.documentElement;
+  var bootDone = false;
+  var onBootDone = [];
+  function whenBootDone(fn) { bootDone ? fn() : onBootDone.push(fn); }
+  function finishBoot() {
+    if (bootDone) return;
+    bootDone = true;
+    onBootDone.forEach(function (fn) { fn(); });
+    onBootDone = [];
+  }
+
   (function boot() {
     var splash = document.getElementById('boot');
-    if (!splash) return;
+    if (!splash || html.classList.contains('no-boot')) {
+      if (splash) splash.remove();
+      finishBoot();
+      return;
+    }
 
-    var html = document.documentElement;
     html.classList.add('is-booting');
 
-    var DURATION = reduceMotion ? 300 : 3350;
+    var HOLD = reduceMotion ? 300 : 3150;   // tính từ lúc chữ bắt đầu chạy
+    var ended = false;
 
     function end() {
-      if (splash.classList.contains('is-done')) return;
-      splash.classList.add('is-done');
+      if (ended) return;
+      ended = true;
+      splash.classList.add('is-go', 'is-done');
       html.classList.remove('is-booting');
+      window.setTimeout(finishBoot, 180);
       window.setTimeout(function () {
         splash.remove();
         document.body.classList.add('boot-finished');
       }, 900);
     }
 
-    window.setTimeout(end, DURATION);
+    var started = false;
+    function go() {
+      if (started) return;
+      started = true;
+      splash.classList.add('is-go');
+      window.setTimeout(end, HOLD);
+    }
+
+    // Chờ font Be Vietnam Pro (tối đa 0,6 giây) rồi mới chạy hiệu ứng
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(go, go);
+      window.setTimeout(go, 600);
+    } else {
+      go();
+    }
+
     splash.addEventListener('click', end);
     window.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') end();
@@ -79,19 +113,42 @@
      ------------------------------------------------------- */
   var revealEls = document.querySelectorAll('.reveal');
 
-  if (!('IntersectionObserver' in window) || reduceMotion) {
+  function showAll() {
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  if (!('IntersectionObserver' in window) || reduceMotion) {
+    showAll();
   } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
+    whenBootDone(function () {
+      // Hero nằm sẵn trên màn hình: cho hiện ngay khi màn khởi động mờ đi
+      document.querySelectorAll('#hero .reveal').forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      // threshold 0: hiện ngay khi mép phần tử chạm vào màn hình,
+      // không đợi phần tử lớn lộ ra 12% như trước (gây khoảng trống dài)
+      }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+
+      revealEls.forEach(function (el) { io.observe(el); });
+    });
+
+    // Lưới an toàn: phần tử nào đã cuộn qua phía trên thì hiện luôn
+    window.addEventListener('scroll', function () {
+      if (!bootDone) return;
+      revealEls.forEach(function (el) {
+        if (!el.classList.contains('is-visible') && el.getBoundingClientRect().bottom < 0) {
+          el.classList.add('is-visible');
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-
-    revealEls.forEach(function (el) { io.observe(el); });
+    }, { passive: true });
   }
 
   /* -------------------------------------------------------

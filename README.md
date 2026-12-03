@@ -16,16 +16,20 @@ Nút chuyển **VI / EN** nằm trên thanh điều hướng của cả hai bả
 ```
 neovior/
 ├── index.html              # Bản tiếng Việt
+├── favicon.ico
 ├── en/
 │   └── index.html          # Bản tiếng Anh
 ├── assets/                 # Dùng chung cho cả hai bản
 │   ├── css/style.css       # Giao diện, hiệu ứng, responsive
 │   ├── js/main.js          # Màn hình khởi động, menu, hiệu ứng cuộn
 │   └── img/
-│       ├── logo.png            # Logo NEOVIOR Human Healthcare
-│       ├── hero-ai-health.png  # Ảnh nền hero
-│       ├── ai-dental.png       # Ảnh mục "Nha khoa AI"
-│       └── ai-doctor.png       # Ảnh mục "Liên hệ"
+│       ├── logo-neovior.webp   # Logo đã cắt sát (dùng ở đầu & chân trang)
+│       ├── logo.png            # Logo gốc (còn nhiều khoảng trống)
+│       ├── favicon-*.png, apple-touch-icon.png  # Biểu tượng tab trình duyệt
+│       ├── og-neovior.jpg      # Ảnh xem trước khi chia sẻ link
+│       ├── hero-ai-health.webp # Ảnh nền hero (bản .png là ảnh gốc)
+│       ├── ai-dental.webp      # Ảnh mục "Nha khoa AI"
+│       └── ai-doctor.webp      # Ảnh mục "Liên hệ"
 ├── README.md
 └── .claude/launch.json     # Cấu hình server xem thử
 ```
@@ -47,7 +51,8 @@ neovior/
 
 Khi vào trang, chữ **NEOVIOR** hiện lên mờ rồi sáng dần, có dải sáng quét ngang và
 quầng sáng toả ra (kiểu màn hình khởi động điện thoại), sau đó mờ dần để lộ trang chủ.
-Tổng thời lượng khoảng 3,3 giây. Bấm chuột hoặc phím `Esc` để bỏ qua.
+Hiệu ứng chỉ chạy khi font đã tải xong; tổng thời lượng khoảng 3,2 giây, sau đó
+nội dung hero mới bay lên. Khi chuyển VI ↔ EN trong site thì bỏ qua màn này. Bấm chuột hoặc phím `Esc` để bỏ qua.
 Máy có bật "giảm chuyển động" (reduced motion) sẽ bỏ qua hiệu ứng.
 
 ## Xem thử
@@ -71,3 +76,8 @@ Trang tĩnh thuần HTML/CSS/JS, không cần build. Tải toàn bộ thư mục
 | Cyan (nhấn) | `#22D3EE` |
 | Nền | `#020617` |
 | Gold (mục tiêu cốt lõi) | `#D4AF37` |
+
+## Cache trình duyệt
+
+Hosting cache CSS/JS 7 ngày. Mỗi lần sửa `style.css` hoặc `main.js`, đổi số `?v=...`
+trong cả `index.html` và `en/index.html` để khách thấy bản mới ngay.

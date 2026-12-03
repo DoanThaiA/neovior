@@ -3,22 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(d){d.classList.add('js');try{var n=performance.getEntriesByType('navigation')[0];if(document.referrer&&new URL(document.referrer).host===location.host&&!(n&&n.type==='reload'))d.classList.add('no-boot')}catch(e){}})(document.documentElement)</script>
 <title>NEOVIOR — Bảo vệ sức khoẻ của bạn, từng phút giây</title>
-<meta name="description" content="NEOVIOR — Thiết bị và hệ điều hành chăm sóc răng miệng cá nhân mang tính dự báo đầu tiên trên thế giới. Cuộc cách mạng chăm sóc sức khoẻ cá nhân với AI, Robotics và Big Data Cloud.">
+<meta name="description" content="NEOVIOR — Thiết bị và hệ điều hành chăm sóc răng miệng cá nhân mang tính dự báo hàng đầu thế giới. Cuộc cách mạng chăm sóc sức khoẻ cá nhân với AI, Robotics và Big Data Cloud.">
 <meta name="theme-color" content="#020617">
 <meta property="og:title" content="NEOVIOR — Bảo vệ sức khoẻ của bạn, từng phút giây">
-<meta property="og:description" content="Thiết bị và hệ điều hành chăm sóc răng miệng cá nhân mang tính dự báo đầu tiên trên thế giới.">
-<meta property="og:image" content="assets/img/ai-dental.png">
+<meta property="og:description" content="Thiết bị và hệ điều hành chăm sóc răng miệng cá nhân mang tính dự báo hàng đầu thế giới.">
+<meta property="og:image" content="https://neovior.com/assets/img/og-neovior.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="600">
+<meta property="og:url" content="https://neovior.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <link rel="alternate" hreflang="vi" href="./">
 <link rel="alternate" hreflang="en" href="en/">
 <link rel="alternate" hreflang="x-default" href="./">
-<link rel="icon" type="image/png" href="assets/img/logo.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png?v=20261203">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=20261203">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261203">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" as="image" href="assets/img/hero-ai-health.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/style.css?v=20261203">
 <noscript><style>.boot{display:none !important}</style></noscript>
 </head>
 <body>
@@ -54,7 +62,7 @@
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
     <a href="#hero" class="brand" aria-label="NEOVIOR — Trang chủ">
-      <img src="assets/img/logo.png" alt="NEOVIOR — Human Healthcare" class="brand-logo">
+      <img src="assets/img/logo-neovior.webp?v=20261203" alt="NEOVIOR — Human Healthcare" class="brand-logo" width="600" height="136">
     </a>
 
     <nav class="nav" id="nav" aria-label="Điều hướng chính">
@@ -85,7 +93,7 @@
 <!-- ============ MỞ ĐẦU ============ -->
 <section class="hero" id="hero">
   <div class="hero-media" aria-hidden="true">
-    <img src="assets/img/hero-ai-health.png" alt="">
+    <img src="assets/img/hero-ai-health.webp" alt="" width="858" height="628" fetchpriority="high" decoding="async">
     <div class="hero-media-veil"></div>
   </div>
 
@@ -99,7 +107,7 @@
 
       <p class="hero-sub reveal" data-delay="3">
         Thiết bị và hệ điều hành chăm sóc sức khoẻ răng miệng cá nhân
-        mang tính dự báo đầu tiên trên thế giới
+        mang tính dự báo hàng đầu thế giới
       </p>
 
       <div class="hero-actions reveal" data-delay="4">
@@ -124,7 +132,8 @@
     <div class="message-card reveal">
       <div class="message-label">Thông điệp chính</div>
       <h2 class="message-title">
-        Cuộc cách mạng <span class="accent">chăm sóc sức khoẻ cá nhân</span>
+        <span class="message-line-1">Cuộc cách mạng</span>
+        <span class="message-line-2 accent">chăm sóc sức khoẻ cá nhân</span>
       </h2>
       <div class="message-line" aria-hidden="true"></div>
       <p class="message-note">NEOVIOR · Human Healthcare</p>
@@ -274,7 +283,7 @@
     <div class="product-grid">
       <div class="product-visual reveal">
         <div class="product-visual-frame">
-          <img src="assets/img/ai-dental.png" alt="Bàn tay robot nâng mô hình răng kỹ thuật số — công nghệ nha khoa AI của NEOVIOR">
+          <img src="assets/img/ai-dental.webp" width="800" height="600" loading="lazy" decoding="async" alt="Bàn tay robot nâng mô hình răng kỹ thuật số — công nghệ nha khoa AI của NEOVIOR">
         </div>
         <div class="product-badge">
           <span class="product-badge-dot"></span>
@@ -396,7 +405,7 @@
   <div class="container">
     <div class="contact-card reveal">
       <div class="contact-media" aria-hidden="true">
-        <img src="assets/img/ai-doctor.png" alt="">
+        <img src="assets/img/ai-doctor.webp" alt="" width="859" height="507" loading="lazy" decoding="async">
       </div>
 
       <div class="contact-body">
@@ -449,7 +458,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <img src="assets/img/logo.png" alt="NEOVIOR — Human Healthcare" class="footer-logo">
+      <img src="assets/img/logo-neovior.webp?v=20261203" alt="NEOVIOR — Human Healthcare" class="footer-logo" width="600" height="136">
       <p class="footer-slogan">Bảo vệ sức khoẻ của bạn, từng phút giây.</p>
     </div>
 
@@ -474,6 +483,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=20261203"></script>
 </body>
 </html>

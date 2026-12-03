@@ -79,6 +79,10 @@ button{ font:inherit; }
    (cảm hứng từ màn hình khởi động điện thoại)
    ========================================================= */
 html.is-booting{ overflow:hidden; }
+/* Chuyển VI ↔ EN trong site: bỏ qua màn hình khởi động */
+html.no-boot .boot{ display:none; }
+/* Chờ font tải xong mới chạy hiệu ứng, tránh chữ bị đổi font giữa chừng */
+.boot:not(.is-go) *{ animation-play-state:paused !important; }
 html.is-booting body{ overflow:hidden; }
 
 .boot{
@@ -102,10 +106,10 @@ html.is-booting body{ overflow:hidden; }
   width:min(140vw, 1100px); aspect-ratio:1;
   transform:translate(-50%,-50%) scale(.2);
   border-radius:50%;
-  background:radial-gradient(circle, rgba(34,211,238,.30) 0%, rgba(56,186,172,.14) 38%, transparent 68%);
-  filter:blur(50px);
+  /* Gradient tự mềm, không dùng filter:blur để nhẹ máy trên điện thoại */
+  background:radial-gradient(circle, rgba(34,211,238,.26) 0%, rgba(56,186,172,.12) 36%, rgba(34,211,238,.04) 54%, transparent 68%);
   opacity:0;
-  animation:bootAura 3.35s var(--ease) forwards;
+  animation:bootAura 3.5s var(--ease) forwards;
 }
 @keyframes bootAura{
   0%,20%   { opacity:0;   transform:translate(-50%,-50%) scale(.2); }
@@ -139,39 +143,32 @@ html.is-booting body{ overflow:hidden; }
   filter:blur(14px) brightness(.25);
   transform:translateY(8px) scale(.96);
   text-shadow:0 0 0 rgba(34,211,238,0);
-  animation:bootLetter 2.85s var(--ease) forwards;
-  animation-delay:calc(.1s + var(--i) * .1s);
+  animation:bootLetter 1.7s var(--ease) forwards;
+  animation-delay:calc(.15s + var(--i) * .09s);
 }
 @keyframes bootLetter{
   0%{
     opacity:0;
     filter:blur(16px) brightness(.2);
-    transform:translateY(10px) scale(.95);
+    transform:translateY(14px) scale(.94);
     text-shadow:0 0 0 rgba(34,211,238,0);
   }
-  18%{
-    opacity:.3;
-    filter:blur(7px) brightness(.5);
-    transform:translateY(4px) scale(.985);
+  35%{
+    opacity:.55;
+    filter:blur(5px) brightness(.6);
+    transform:translateY(3px) scale(.985);
+    text-shadow:0 0 14px rgba(34,211,238,.2);
   }
-  48%{
-    opacity:.6;
-    filter:blur(2.5px) brightness(.8);
-    transform:none;
-    text-shadow:0 0 18px rgba(34,211,238,.25);
-  }
-  72%{
+  65%{
     opacity:1;
-    filter:blur(0) brightness(1.25);
-    text-shadow:0 0 26px rgba(34,211,238,.6), 0 0 60px rgba(56,186,172,.45);
-  }
-  86%{
     filter:blur(0) brightness(1.5);
+    transform:none;
     text-shadow:0 0 36px rgba(103,232,249,.9), 0 0 90px rgba(34,211,238,.6), 0 0 150px rgba(56,186,172,.4);
   }
   100%{
     opacity:1;
     filter:blur(0) brightness(1.15);
+    transform:none;
     text-shadow:0 0 28px rgba(103,232,249,.7), 0 0 72px rgba(34,211,238,.45);
   }
 }
@@ -191,7 +188,7 @@ html.is-booting body{ overflow:hidden; }
   opacity:0;
   mix-blend-mode:screen;
   pointer-events:none;
-  animation:bootSweep 1.5s var(--ease) 1.55s forwards;
+  animation:bootSweep 1.3s var(--ease) 1.75s forwards;
 }
 @keyframes bootSweep{
   0%  { left:-45%; opacity:0; }
@@ -210,7 +207,7 @@ html.is-booting body{ overflow:hidden; }
   color:rgba(148,163,184,.9);
   text-wrap:balance;
   opacity:0;
-  animation:bootSub 1.3s var(--ease) 2s forwards;
+  animation:bootSub 1.1s var(--ease) 1.6s forwards;
 }
 @keyframes bootSub{
   from{ opacity:0; transform:translateY(10px); letter-spacing:.34em; }
@@ -224,14 +221,14 @@ html.is-booting body{ overflow:hidden; }
   background:rgba(148,163,184,.16);
   overflow:hidden;
   opacity:0;
-  animation:bootSub .8s var(--ease) 2.2s forwards;
+  animation:bootSub .7s var(--ease) 1.8s forwards;
 }
 .boot-bar i{
   display:block; height:100%; width:0;
   border-radius:2px;
   background:var(--grad);
   box-shadow:0 0 14px rgba(34,211,238,.8);
-  animation:bootBar 1.05s var(--ease) 2.25s forwards;
+  animation:bootBar 1.2s var(--ease) 1.9s forwards;
 }
 @keyframes bootBar{ from{ width:0 } to{ width:100% } }
 
@@ -286,7 +283,7 @@ html.is-booting body{ overflow:hidden; }
   gap:20px; height:88px;
 }
 .brand{ display:flex; align-items:center; flex-shrink:0; }
-.brand-logo{ height:52px; width:auto; transition:transform .3s var(--ease); }
+.brand-logo{ height:46px; width:auto; transition:transform .3s var(--ease); }
 .brand:hover .brand-logo{ transform:scale(1.04); }
 
 .header-tools{ display:flex; align-items:center; gap:12px; flex-shrink:0; }
@@ -294,6 +291,7 @@ html.is-booting body{ overflow:hidden; }
 .nav{ display:flex; align-items:center; gap:4px; }
 .nav-link{
   position:relative;
+  white-space:nowrap;
   padding:9px 14px;
   font-size:.92rem; font-weight:500; color:var(--muted);
   border-radius:999px;
@@ -333,6 +331,7 @@ a.lang-item:hover{ color:var(--text); background:rgba(34,211,238,.1); }
 }
 
 .nav-cta{
+  white-space:nowrap;
   margin-left:14px; padding:10px 20px;
   font-size:.92rem; font-weight:600;
   border-radius:999px;
@@ -507,8 +506,12 @@ a.lang-item:hover{ color:var(--text); background:rgba(34,211,238,.1); }
 }
 .message-title{
   font-size:clamp(1.8rem, 5vw, 3.4rem);
-  line-height:1.2;
+  line-height:1.22;
+  max-width:18em; margin-inline:auto;
 }
+.message-line-1,
+.message-line-2{ display:block; text-wrap:balance; }
+.message-line-2{ margin-top:.12em; }
 .message-line{
   width:120px; height:3px; margin:30px auto 18px;
   background:var(--grad); border-radius:3px;
@@ -625,35 +628,58 @@ a.lang-item:hover{ color:var(--text); background:rgba(34,211,238,.1); }
 .pillar-text{ color:var(--muted); font-size:1rem; font-weight:300; }
 
 .goal-banner{
-  margin-top:40px;
+  position:relative;
+  margin:48px auto 0;
+  max-width:980px;
+  display:flex; flex-direction:column; align-items:center;
   text-align:center;
-  padding:40px 40px 44px;
-  border:1px solid rgba(212,175,55,.3);
-  border-radius:var(--radius);
+  padding:48px 48px 52px;
+  border:1px solid rgba(212,175,55,.32);
+  border-radius:var(--radius-lg);
   background:
-    radial-gradient(900px 320px at 50% 120%, rgba(212,175,55,.12), transparent 70%),
-    linear-gradient(100deg, rgba(212,175,55,.08), rgba(34,211,238,.05) 60%, transparent);
+    radial-gradient(70% 90% at 50% 115%, rgba(212,175,55,.14), transparent 70%),
+    radial-gradient(60% 80% at 50% -20%, rgba(34,211,238,.07), transparent 70%),
+    rgba(255,255,255,.02);
+  overflow:hidden;
 }
+.goal-banner::before{
+  content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:56%; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(212,175,55,.85), transparent);
+}
+/* Nhãn có hai gạch vàng đối xứng hai bên */
 .goal-banner-label{
-  display:inline-block;
-  font-size:.76rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase;
+  display:flex; align-items:center; justify-content:center; gap:16px;
+  font-size:.78rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase;
   color:var(--gold);
-  padding-bottom:14px;
-  border-bottom:1px solid rgba(212,175,55,.3);
-  margin-bottom:22px;
+  margin-bottom:24px;
+  padding-left:.28em; /* bù letter-spacing để chữ nằm đúng giữa */
 }
+.goal-banner-label::before,
+.goal-banner-label::after{
+  content:""; width:44px; height:1px; flex-shrink:0;
+  background:linear-gradient(90deg, transparent, rgba(212,175,55,.8));
+}
+.goal-banner-label::after{ transform:scaleX(-1); }
 .goal-banner-text{
-  font-size:clamp(1rem,2vw,1.2rem); font-weight:300; color:#EEF5F7;
-  max-width:46em; margin-inline:auto;
+  font-size:clamp(1.05rem,2vw,1.3rem); font-weight:400; line-height:1.6; color:#EEF5F7;
+  max-width:34em;
+  text-wrap:balance;
 }
 /* Thông điệp đứng riêng một dòng, nổi bật như key message */
 .goal-banner-key{
-  margin-top:22px;
-  font-size:clamp(1.35rem,3.6vw,2.2rem);
+  margin-top:26px; padding-top:24px;
+  position:relative;
+  font-size:clamp(1.45rem,3.6vw,2.3rem);
   font-weight:800; line-height:1.25; letter-spacing:-.01em;
   color:var(--gold);
   text-shadow:0 0 44px rgba(212,175,55,.3);
   text-wrap:balance;
+}
+.goal-banner-key::before{
+  content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:64px; height:2px; border-radius:2px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 /* =========================================================
@@ -860,7 +886,7 @@ a.lang-item:hover{ color:var(--text); background:rgba(34,211,238,.1); }
   display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:40px;
   padding-bottom:48px;
 }
-.footer-logo{ height:64px; width:auto; margin-bottom:20px; }
+.footer-logo{ height:56px; width:auto; margin-bottom:22px; }
 .footer-slogan{
   font-size:1rem; font-weight:600;
   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;
@@ -882,15 +908,26 @@ a.lang-item:hover{ color:var(--text); background:rgba(34,211,238,.1); }
    REVEAL ANIMATION
    ========================================================= */
 .reveal{
-  opacity:0; transform:translateY(28px);
-  transition:opacity .8s var(--ease), transform .8s var(--ease);
+  opacity:0;
+  transform:translate3d(0,44px,0) scale(.985);
+  filter:blur(6px);
+  transition:
+    opacity 1s var(--ease),
+    transform 1.1s var(--ease),
+    filter 1s var(--ease);
+  transition-delay:var(--d, 0s);
 }
-.reveal.is-visible{ opacity:1; transform:none; }
-.reveal[data-delay="1"]{ transition-delay:.08s }
-.reveal[data-delay="2"]{ transition-delay:.16s }
-.reveal[data-delay="3"]{ transition-delay:.24s }
-.reveal[data-delay="4"]{ transition-delay:.32s }
-.reveal[data-delay="5"]{ transition-delay:.40s }
+.reveal.is-visible{ opacity:1; transform:none; filter:none; }
+.reveal[data-delay="1"]{ --d:.12s }
+.reveal[data-delay="2"]{ --d:.24s }
+.reveal[data-delay="3"]{ --d:.36s }
+.reveal[data-delay="4"]{ --d:.48s }
+.reveal[data-delay="5"]{ --d:.60s }
+/* Chữ NEOVIOR ở hero hiện ra rõ hơn: giãn chữ rồi thu về */
+.hero-title.reveal{ letter-spacing:.22em; transition-property:opacity, transform, filter, letter-spacing; transition-duration:1.2s; }
+.hero-title.reveal.is-visible{ letter-spacing:.06em; }
+/* JS chưa chạy / lỗi: không bao giờ để trang trống */
+html:not(.js) .reveal{ opacity:1; transform:none; filter:none; }
 
 /* =========================================================
    RESPONSIVE
@@ -903,7 +940,8 @@ a.lang-item:hover{ color:var(--text); background:rgba(34,211,238,.1); }
   .contact-media::after{ background:linear-gradient(180deg, rgba(2,6,23,.3), rgba(2,6,23,.92)); }
 }
 
-@media (max-width:900px){
+/* Menu thu gọn khi không đủ chỗ cho logo + 6 mục + VI/EN trên một hàng */
+@media (max-width:1180px){
   .nav-toggle{ display:block; }
   .nav{
     position:fixed; inset:88px 0 auto 0;
@@ -921,10 +959,15 @@ a.lang-item:hover{ color:var(--text); background:rgba(34,211,238,.1); }
   .nav-link{ padding:14px 12px; font-size:1rem; border-bottom:1px solid rgba(148,163,184,.1); border-radius:0; }
   .nav-link::after{ display:none; }
   .nav-cta{ margin:16px 0 0; text-align:center; padding:14px 20px; }
+}
+
+@media (max-width:900px){
 
   .pillars, .value-grid{ grid-template-columns:1fr; }
   .footer-inner{ grid-template-columns:1fr; gap:32px; }
-  .goal-banner{ padding:32px 24px 36px; }
+  .goal-banner{ padding:36px 22px 40px; }
+  .goal-banner-label{ gap:12px; letter-spacing:.22em; }
+  .goal-banner-label::before, .goal-banner-label::after{ width:28px; }
 }
 
 @media (max-width:680px){
@@ -935,12 +978,15 @@ a.lang-item:hover{ color:var(--text); background:rgba(34,211,238,.1); }
   .hero{ padding:128px 0 80px; min-height:auto; }
   .hero-media img{ object-position:70% 50%; }
   .hero-actions .btn{ flex:1 1 100%; }
-  .message-card{ padding:44px 22px; }
+  .message-card{ padding:44px 18px; }
+  /* Vừa khít để "chăm sóc sức khoẻ cá nhân" nằm trọn một dòng */
+  .message-title{ font-size:min(1.8rem, 5.9vw); }
   .vision-statement{ padding:36px 26px; }
   .pillar-card{ padding:32px 24px; }
-  .brand-logo{ height:44px; }
-  .footer-logo{ height:54px; }
-  .header-inner{ height:80px; gap:12px; }
+  .brand-logo{ height:clamp(32px, 10vw, 40px); }
+  .footer-logo{ height:48px; }
+  .header-inner{ height:80px; gap:10px; }
+  .header-tools{ gap:8px; }
   .nav{ inset:80px 0 auto 0; }
   .lang-item{ min-width:38px; padding:6px 9px; font-size:.76rem; }
   .value-card{ padding:34px 24px; }
@@ -953,8 +999,22 @@ a.lang-item:hover{ color:var(--text); background:rgba(34,211,238,.1); }
   .footer-bottom{ justify-content:center; text-align:center; }
 }
 
+@media (max-width:900px){
+  .bg-glow{ filter:blur(70px); animation:none; }
+  .pillar-card, .value-card, .diff-item, .gen-card, .vision-statement,
+  .message-card, .contact-card, .eyebrow, .btn-ghost{
+    backdrop-filter:none; -webkit-backdrop-filter:none;
+  }
+  .reveal{
+    transform:translate3d(0,28px,0); filter:none;
+    transition:opacity .7s var(--ease), transform .8s var(--ease);
+    transition-delay:calc(var(--d, 0s) * .5);
+  }
+  .hero-title.reveal{ transition-property:opacity, transform, letter-spacing; }
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
   html{ scroll-behavior:auto; }
-  .reveal{ opacity:1; transform:none; }
+  .reveal{ opacity:1; transform:none; filter:none; }
 }
