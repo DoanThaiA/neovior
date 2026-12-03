@@ -283,7 +283,7 @@ html.is-booting body{ overflow:hidden; }
   gap:20px; height:88px;
 }
 .brand{ display:flex; align-items:center; flex-shrink:0; }
-.brand-logo{ height:46px; width:auto; transition:transform .3s var(--ease); }
+.brand-logo{ height:31px; width:auto; transition:transform .3s var(--ease); }
 .brand:hover .brand-logo{ transform:scale(1.04); }
 
 .header-tools{ display:flex; align-items:center; gap:12px; flex-shrink:0; }
@@ -983,7 +983,7 @@ html:not(.js) .reveal{ opacity:1; transform:none; filter:none; }
   .message-title{ font-size:min(1.8rem, 5.9vw); }
   .vision-statement{ padding:36px 26px; }
   .pillar-card{ padding:32px 24px; }
-  .brand-logo{ height:clamp(32px, 10vw, 40px); }
+  .brand-logo{ height:clamp(22px, 6.7vw, 27px); }
   .footer-logo{ height:48px; }
   .header-inner{ height:80px; gap:10px; }
   .header-tools{ gap:8px; }
